@@ -1,30 +1,52 @@
-# TempTracker - Dashboard de Telemetría Climática
+# 🌦️ TempTracker — Dashboard Meteorológico en Tiempo Real
 
-TempTracker es una aplicación web de monitoreo meteorológico en tiempo real, diseñada con un enfoque Mobile-First y una interfaz basada en telemetría de sistemas (Glassmorphism + estética tech).
+Aplicación web desarrollada para practicar el consumo de APIs externas, geolocalización del navegador y despliegue serverless en **Vercel**, protegiendo las credenciales del servidor mediante variables de entorno.
 
-## 🚀 Innovación Logística
-Más allá de mostrar la temperatura, este proyecto implementa variables extendidas de **WeatherAPI** para prevención ciudadana y logística de negocios locales:
-* **Alerta Temprana:** Detección de milímetros de precipitación (lluvia) y niveles críticos de Índice UV.
-* **Geolocalización Automática:** El sistema detecta las coordenadas del usuario mediante el API nativo del navegador (`navigator.geolocation`) y realiza una geocodificación inversa para mostrar los datos exactos del distrito actual.
+🔗 **Demo en vivo:** [temp-tracker-seven-liart.vercel.app](https://temp-tracker-seven-liart.vercel.app)
 
-## 🛠️ Arquitectura y Tecnologías
-* **Frontend:** HTML5, CSS3 (Grid Layout, Flexbox, Glassmorphism), Vanilla JavaScript.
-* **Backend / Seguridad:** Vercel Serverless Functions. La clave de WeatherAPI se oculta en una variable de entorno (`WEATHER_API_KEY`) y es consultada únicamente por la ruta segura `/api/clima`, aislando la lógica del lado del cliente.
-* **Diseño:** Adaptación de recursos `.jpg` sólidos mediante contenedores circulares con emisión de luz (box-shadow) para integrarlos a un fondo transparente complejo.
+---
 
-## 📂 Estructura del Proyecto
+## 📸 Vista Previa
+
+| Pantalla de Inicio | Panel Meteorológico (Chupaca) |
+| :---: | :---: |
+| ![Inicio TempTracker](imagenes/preview-inicio.png) | ![Dashboard TempTracker](imagenes/preview-dashboard.png) |
+
+---
+
+## 🎯 Qué se aprendió y aplicó en este proyecto
+
+* **Consumo seguro de APIs (Proxy Serverless):** En lugar de llamar a **WeatherAPI** directamente desde el navegador (lo que expondría la clave), se creó la ruta `/api/clima` en Vercel para consultar los datos desde el servidor usando `WEATHER_API_KEY`.
+* **Geolocalización y Búsqueda:** Detección automática de coordenadas mediante `navigator.geolocation` con geocodificación inversa para identificar el distrito actual, además de buscador manual por ciudad.
+* **Indicadores clave:** Visualización en tiempo real de temperatura, condición climática, precipitación en milímetros, índice UV, velocidad del viento y humedad.
+* **Diseño Mobile-First:** Interfaz responsiva con estética *Glassmorphism* construida con HTML5, CSS3 (Grid y Flexbox) y JavaScript puro sin librerías pesadas.
+
+---
+
+## 🛠️ Tecnologías Utilizadas
+
+* **Frontend:** HTML5, CSS3, Vanilla JavaScript
+* **Backend / Despliegue:** Vercel Serverless Functions & GitHub
+* **API Externa:** WeatherAPI
+
+---
+
+## 📁 Estructura del Proyecto
+
 ```text
 /
 ├── api/
-│   └── clima.js         # Endpoint Serverless para Vercel
+│   └── clima.js          # Endpoint serverless que consulta WeatherAPI de forma segura
 ├── imagenes/
-│   ├── logo.jpg         # Isotipo de la app
-│   ├── buscar.jpg       # Botón de búsqueda
-│   ├── ubicacion.jpg    # Pin GPS
-│   ├── lluvia.jpg       # Nodo Precipitación
-│   ├── uv.jpg           # Nodo Radiación Solar
-│   ├── viento.jpg       # Nodo Velocidad del Viento
-│   └── humedad.jpg      # Nodo Humedad/Sensación
-├── estilos.css          # Reglas de estilo y grillas
-├── index.html           # Estructura semántica
-└── codigo.js            # Lógica de consumo de interfaz y GPS
+│   ├── logo.jpg          # Isotipo de la aplicación
+│   ├── buscar.jpg        # Ícono de búsqueda
+│   ├── ubicacion.jpg     # Ícono de ubicación GPS
+│   ├── lluvia.jpg        # Indicador de precipitación
+│   ├── uv.jpg            # Indicador de radiación UV
+│   ├── viento.jpg        # Indicador de velocidad del viento
+│   ├── humedad.jpg       # Indicador de humedad
+│   ├── preview-inicio.png
+│   └── preview-dashboard.png
+├── index.html            # Estructura principal
+├── estilos.css           # Diseño responsivo y glassmorphism
+└── codigo.js             # Lógica de interfaz, búsqueda y GPS
